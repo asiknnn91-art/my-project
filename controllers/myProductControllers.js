@@ -27,17 +27,19 @@ class myProductControllers {
       const user = req.user;
 
       const showProduct = await pool.query(
-        "DELETE FROM product WHERE id = $1 AND user_id = $2 RETURNIG *",
-        [deleteForId, user.id],
+        "DELETE FROM product WHERE id = $1 AND user_id = $2 RETURNING *",
+        [id, user.id],
       );
 
-      if(showProduct.rows.length === 0){
-        return res.status(400).json({message: "You dont have product"})
+      if (showProduct.rows.length === 0) {
+        return res
+          .status(400)
+          .json({ message: "Product not found or not yours" });
       }
 
       res.json({ message: `Your ${showProduct.rows[0]} product delete` });
     } catch (error) {
-      return res.status(400).json({ message: "Error" });
+      return res.status(400).json({ message: "Error in BD" });
     }
   }
 }
